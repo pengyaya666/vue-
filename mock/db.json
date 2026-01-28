@@ -1,0 +1,59 @@
+{
+  "knowledge": [
+    {
+      "id": "1",
+      "title": "Vue 3 基础知识",
+      "description": "包含Vue 3的基本概念和使用方法",
+      "content": "# Vue 3 基础知识\n\n## 组合式API\n\n组合式API (Composition API) 是Vue 3的一大特点，它允许我们使用函数式的方式编写组件逻辑。\n\n### setup函数\n\n```js\n<script setup>\nimport { ref, onMounted } from 'vue'\n\n// 响应式状态\nconst count = ref(0)\n\n// 函数\nfunction increment() {\n  count.value++\n}\n\n// 生命周期钩子\nonMounted(() => {\n  console.log('组件已挂载')\n})\n</script>\n```\n\n## 响应式系统\n\nVue 3提供了多种响应式API：\n\n- ref: 适用于基本类型\n- reactive: 适用于对象\n- computed: 计算属性\n- watch/watchEffect: 侦听器\n",
+      "createdAt": "2024-03-20T10:30:00.000Z",
+      "updatedAt": "2024-03-20T10:30:00.000Z",
+      "tags": ["Vue", "前端", "JavaScript"]
+    },
+    {
+      "id": "2",
+      "title": "Pinia 状态管理",
+      "description": "Pinia是Vue的官方状态管理库，替代Vuex",
+      "content": "# Pinia 状态管理\n\nPinia 是 Vue 的官方状态管理库，是 Vuex 的替代品。\n\n## 基本用法\n\n```js\n// 定义 store\nimport { defineStore } from 'pinia'\n\nexport const useCounterStore = defineStore('counter', {\n  state: () => ({\n    count: 0,\n  }),\n  getters: {\n    doubleCount: (state) => state.count * 2,\n  },\n  actions: {\n    increment() {\n      this.count++\n    },\n  },\n})\n\n// 在组件中使用\nimport { useCounterStore } from '@/stores/counter'\n\nconst counter = useCounterStore()\ncounter.count++\ncounter.increment()\n```\n\n## 组合式API写法\n\n```js\nimport { defineStore } from 'pinia'\nimport { ref, computed } from 'vue'\n\nexport const useCounterStore = defineStore('counter', () => {\n  const count = ref(0)\n  const doubleCount = computed(() => count.value * 2)\n  \n  function increment() {\n    count.value++\n  }\n  \n  return { count, doubleCount, increment }\n})\n```\n",
+      "createdAt": "2024-03-21T09:15:00.000Z",
+      "updatedAt": "2024-03-21T09:15:00.000Z",
+      "tags": ["Pinia", "Vue", "状态管理"]
+    }
+  ],
+  "chats": [
+    {
+      "id": "chat-1",
+      "title": "Vue 3相关问题",
+      "createdAt": "2024-03-22T14:20:00.000Z",
+      "messages": [
+        {
+          "id": "msg-1",
+          "type": "user",
+          "content": "Vue 3中如何使用组合式API？",
+          "timestamp": "2024-03-22T14:20:10.000Z"
+        },
+        {
+          "id": "msg-2",
+          "type": "assistant",
+          "content": "在Vue 3中，组合式API主要通过`<script setup>`语法使用，这是最简洁的写法。\n\n例如：\n```vue\n<script setup>\nimport { ref, onMounted } from 'vue'\n\n// 响应式状态\nconst count = ref(0)\n\n// 函数\nfunction increment() {\n  count.value++\n}\n\n// 生命周期钩子\nonMounted(() => {\n  console.log('组件已挂载')\n})\n</script>\n```\n\n这些声明的变量和函数都可以直接在模板中使用，无需return。",
+          "timestamp": "2024-03-22T14:20:30.000Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "id": "1",
+      "title": "Vue 3组合式API查询",
+      "type": "chat",
+      "chatId": "chat-1",
+      "timestamp": "2024-03-22T14:20:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "查看Pinia状态管理文档",
+      "type": "knowledge",
+      "knowledgeId": "2",
+      "timestamp": "2024-03-21T09:20:00.000Z"
+    }
+  ]
+}
